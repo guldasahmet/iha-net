@@ -58,3 +58,6 @@ desktop.ini
 # Temporary files
 *.tmp
 *.temp
+
+# Local tunnel utility
+/ngrok.exe
