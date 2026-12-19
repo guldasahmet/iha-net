@@ -1,19 +1,17 @@
-# 🚁 İHA-NET: Afet Durumlarında Drone Destekli Kablosuz İletişim ve Arama Kurtarma Sistemi
+# İHA-NET • Afet sonrası geçici haberleşme
 
-<div align="center">
+**Dijital Deprem Çözümleri Hackathonu · Üçüncülük**
 
-[![Demo Video](https://img.shields.io/badge/Demo-YouTube-red?style=for-the-badge&logo=youtube)](https://youtu.be/JWqFQJuuc9o)
-[![Python](https://img.shields.io/badge/Python-3.8+-blue?style=for-the-badge&logo=python)](https://www.python.org/)
-[![Flask](https://img.shields.io/badge/Flask-2.3.3-green?style=for-the-badge&logo=flask)](https://flask.palletsprojects.com/)
-[![AI](https://img.shields.io/badge/AI-Scikit--Learn-orange?style=for-the-badge)](https://scikit-learn.org/)
+İletişim altyapısının kesildiği bir afet senaryosunda, yerel ağa bağlanan bir kullanıcının konum ve yardım talebi göndermesini gösteren ekip prototipi. Görevli panelinde talepler harita üzerinde incelenebilir.
 
-**Deprem bölgelerinde iletişim köprüsü kuran, yapay zeka destekli arama kurtarma sistemi**
+[Demo videosunu izle](https://youtu.be/JWqFQJuuc9o) · [Ekran görüntüleri](assets/) · [Uygulama](app.py)
 
-[Demo Videosu](https://youtu.be/JWqFQJuuc9o) | [Kurulum](#-hızlı-başlangıç) | [Kullanım](#-kullanım-senaryosu)
+<p align="center">
+  <img src="docs/assets/cover.jpg" width="780" alt="Afet sonrası geçici haberleşme ağı için temsili arazi modeli">
+  <br><sub>Temsili kapak görseli yapay zekâ ile üretildi.</sub>
+</p>
 
-</div>
-
----
+> Bu çalışma hackathon koşullarında gösterilen bir prototiptir. Gerçek acil çağrı hizmetlerine bağlı değildir. Yerel demoda yalnızca örnek veriler kullanın.
 
 ## 🎯 Proje Hakkında
 
