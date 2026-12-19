@@ -248,7 +248,7 @@ iha-net/
 │   ├── afad.html                  # AFAD yönetim paneli
 │   ├── admin_panel.html           # Admin paneli
 │   ├── yer.html                   # Yer kontrol arayüzü
-│   └── old_templates/             # Eski versiyonlar (yedek)
+├── archive/templates/             # Önceki arayüzler
 │
 └── 📸 assets/                     # Ekran görüntüleri ve medya
     ├── depremzede_screenshot.png
