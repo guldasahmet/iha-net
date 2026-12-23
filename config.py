@@ -1,10 +1,13 @@
 # config.py
+import os
+import secrets
 
 class Config:
     # --- Uygulama Ayarları ---
     APP_HOST = '0.0.0.0'
     APP_PORT = 1856
-    SECRET_KEY = 'sizin_cok_gizli_anahtariniz_kimse_tahmin_edemez_lutfen_degistirin'
+    # Ortam değişkeni verilmezse her başlatmada yeni anahtar üretilir (oturumlar sıfırlanır)
+    SECRET_KEY = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
     SQLALCHEMY_DATABASE_URI = 'sqlite:///site.db'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
@@ -35,9 +38,9 @@ class Config:
 
     # --- Kullanıcı Yönetimi Ayarları (Başlangıç Admin) ---
     DEFAULT_ADMIN_USERNAME = 'admin'
-    DEFAULT_ADMIN_PASSWORD = 'admin123'
+    DEFAULT_ADMIN_PASSWORD = os.environ.get('DEFAULT_ADMIN_PASSWORD')
     DEFAULT_AFAD_USERNAME = 'afad_gorevlisi'
-    DEFAULT_AFAD_PASSWORD = 'afad123'
+    DEFAULT_AFAD_PASSWORD = os.environ.get('DEFAULT_AFAD_PASSWORD')
 
     # --- Diğer Genel Ayarlar ---
     TELEMETRY_UPDATE_INTERVAL_SEC = 0.5 # Telemetri güncelleme sıklığı (saniye)

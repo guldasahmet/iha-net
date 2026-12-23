@@ -130,20 +130,24 @@ with app.app_context():
         print("Veritabanına başlangıç yardım talebi eklendi: KRT-001")
 
     # Config'den varsayılan admin kullanıcı adını ve şifresini al
-    if not User.query.filter_by(username=Config.DEFAULT_ADMIN_USERNAME).first():
+    if not Config.DEFAULT_ADMIN_PASSWORD:
+        print("DEFAULT_ADMIN_PASSWORD tanımlı değil, varsayılan Admin hesabı oluşturulmadı")
+    elif not User.query.filter_by(username=Config.DEFAULT_ADMIN_USERNAME).first():
         admin_user = User(username=Config.DEFAULT_ADMIN_USERNAME, role='admin')
         admin_user.set_password(Config.DEFAULT_ADMIN_PASSWORD)
         db.session.add(admin_user)
         db.session.commit()
-        print(f"Admin hesabı oluşturuldu: {Config.DEFAULT_ADMIN_USERNAME}/{Config.DEFAULT_ADMIN_PASSWORD}")
+        print(f"Admin hesabı oluşturuldu: {Config.DEFAULT_ADMIN_USERNAME}")
 
     # Config'den varsayılan AFAD görevlisi kullanıcı adını ve şifresini al
-    if not User.query.filter_by(username=Config.DEFAULT_AFAD_USERNAME).first():
+    if not Config.DEFAULT_AFAD_PASSWORD:
+        print("DEFAULT_AFAD_PASSWORD tanımlı değil, varsayılan AFAD görevlisi hesabı oluşturulmadı")
+    elif not User.query.filter_by(username=Config.DEFAULT_AFAD_USERNAME).first():
         afad_user = User(username=Config.DEFAULT_AFAD_USERNAME, role='afad_gorevlisi')
         afad_user.set_password(Config.DEFAULT_AFAD_PASSWORD)
         db.session.add(afad_user)
         db.session.commit()
-        print(f"AFAD görevlisi hesabı oluşturuldu: {Config.DEFAULT_AFAD_USERNAME}/{Config.DEFAULT_AFAD_PASSWORD}")
+        print(f"AFAD görevlisi hesabı oluşturuldu: {Config.DEFAULT_AFAD_USERNAME}")
 
 
 # --- ANA SAYFA VE YÖNLENDİRMELER ---

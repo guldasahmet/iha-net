@@ -27,10 +27,12 @@ The web interface can be explored separately from the telemetry and ground-stati
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+export DEFAULT_ADMIN_PASSWORD='choose-a-local-password'
+export DEFAULT_AFAD_PASSWORD='choose-another-password'
 python -m flask --app app run --host 127.0.0.1 --port 1856
 ```
 
-On Windows PowerShell, use `.venv/Scripts/Activate.ps1` for activation. Check [configuration](config.py) before starting. Keep the development server on loopback and use local test accounts. Do not expose the bundled development settings to the internet.
+On Windows PowerShell, use `.venv/Scripts/Activate.ps1` for activation. Set the variables with `$env:DEFAULT_ADMIN_PASSWORD='...'`. The demo operator and administrator accounts are created only when their passwords are set. `SECRET_KEY` is optional and is generated at startup when missing. Check [configuration](config.py) before starting. Keep the development server on loopback and use local test accounts. Do not expose the bundled development settings to the internet.
 
 | Page | Route | Purpose |
 | --- | --- | --- |
